@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Lumina Dental Care: gentle, modern dental treatment. Book your appointment online in under a minute.">
+  <title>{% block title %}Lumina Dental Care{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="topbar">Now booking online &middot; Monday to Saturday, 9:00 to 19:00 &middot; Closed Sundays</div>
+
+  <header class="site-header">
+    <a class="brand" href="{{ url_for('index') }}">Lumina<b>.</b><span>Dental Care</span></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu">&#9776;</button>
+    <nav class="site-nav" id="siteNav">
+      <a href="{{ url_for('index') }}#treatments">Treatments</a>
+      <a href="{{ url_for('index') }}#doctors">Doctors</a>
+      <a href="{{ url_for('index') }}#reviews">Reviews</a>
+      <a href="{{ url_for('index') }}#faq">FAQ</a>
+      <a href="{{ url_for('manage') }}">My booking</a>
+      <a class="btn small" href="{{ url_for('book') }}">Book appointment</a>
+    </nav>
+  </header>
+
+  <main class="{% block main_class %}container{% endblock %}">
+    {% with messages = get_flashed_messages() %}
+      {% for m in messages %}<p class="flash">{{ m }}</p>{% endfor %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <h3>Lumina Dental Care</h3>
+          <p>Gentle, modern dentistry for the whole family.</p>
+          <p>12 Sample Street, Your City<br>Phone: +91 00000 00000</p>
+        </div>
+        <div>
+          <h3>Quick links</h3>
+          <a href="{{ url_for('book') }}">Book appointment</a>
+          <a href="{{ url_for('manage') }}">Manage my booking</a>
+          <a href="{{ url_for('index') }}#faq">FAQ</a>
+        </div>
+        <div>
+          <h3>Opening hours</h3>
+          <p>Monday to Saturday<br>9:00 to 19:00</p>
+          <p>Dental emergency? Please call us directly.</p>
+        </div>
+      </div>
+      <p class="legal">&copy; 2026 Lumina Dental Care. Demo website with sample content. General information only, not medical advice. <a style="display:inline" href="{{ url_for('login') }}">Staff login</a></p>
+    </div>
+  </footer>
+
+  {% block cta %}{% endblock %}
+
+  <script>
+    document.getElementById('menuBtn').addEventListener('click', function () {
+      document.getElementById('siteNav').classList.toggle('open');
+    });
+    const observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(function (el) { observer.observe(el); });
+  </script>
+</body>
+</html>
