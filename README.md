@@ -15,7 +15,7 @@ Patients phone the clinic during busy hours, and the receptionist manages bookin
 Python, Flask, SQLite, HTML, CSS, JavaScript
 
 ## Live demo
-https://YOUR-LIVE-LINK-HERE
+https://lumina-booking-ae76.onrender.com
 
 ## How to run it
 1. Install Flask: py -m pip install -r requirements.txt
