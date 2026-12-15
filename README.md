@@ -1,3 +1,4 @@
+**[Open the live website](https://lumina-booking-ae76.onrender.com)** · Sample data for demonstration
 # Lumina Dental Care: Online Appointment Booking
 
 A responsive appointment booking website for a dental clinic, built with Python and Flask.
